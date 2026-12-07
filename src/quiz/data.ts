@@ -1,6 +1,6 @@
 /** Shared quiz content, scoring, and CRM field mapping for HC Gamer Life. */
 
-import { BF60_CODE, BF70_CODE, QUIZ_RESULT_OFFER } from "../sale.ts";
+import { QUIZ_RESULT_OFFER } from "../sale.ts";
 
 export type BandId = "immersed" | "climbing" | "ready-for-pro";
 
@@ -226,7 +226,7 @@ export const BANDS: Record<BandId, Band> = {
       "Closed-back seal for story and music",
       "Soft cups that last past the first hour",
       "Works on Switch, mobile, console, and PC",
-      `${BF60_CODE} · 60% off · ${BF70_CODE} on 5 or more · sold without warranty`
+      "Sold without warranty"
     ]
   },
   climbing: {
@@ -241,7 +241,7 @@ export const BANDS: Record<BandId, Band> = {
       "Detachable boom for party and content",
       "Inline mute and volume in the cable",
       "One jack across the devices you already own",
-      `${BF60_CODE} · 60% off · ${BF70_CODE} on 5 or more · 30-day returns`
+      "30-day returns (buyer pays return shipping unless the unit is defective)"
     ]
   },
   "ready-for-pro": {
@@ -256,7 +256,7 @@ export const BANDS: Record<BandId, Band> = {
       "53mm stereo for footsteps and position",
       "Mic that stays intelligible in a loud lobby",
       "Always-on wired 3.5mm — no charge cycle",
-      `${BF60_CODE} · 60% off · ${BF70_CODE} on 5 or more · 90-day defect replacement`
+      "Defective units replaced within 90 days"
     ]
   }
 };

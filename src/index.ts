@@ -6,7 +6,7 @@ import { handleStripeWebhook } from "./purchase/webhook.ts";
 import { handleQuizApi } from "./quiz/api.ts";
 import { renderQuizPage } from "./quiz/page.ts";
 import { AMAZON_EXCERPTS, AMAZON_LISTING_URL, AMAZON_RATING, AMAZON_RATING_COUNT, AMAZON_SNAPSHOT_LABEL, NAMED_REVIEWS } from "./proof.ts";
-import { BF60_CODE, BF70_CODE, BF_ENDS_LABEL, BUSINESS_ADDRESS, FAQ_PRICE_ANSWER, FAQ_PRICE_QUESTION, FAQ_SUPPORT_ANSWER, GOB_SALE_TERMS, HOLIDAY_TOPLINE, HOME_META_DESCRIPTION, OFFER_PRICE, ORG_HOME_CHECKOUT_URL, REGULAR_PRICE_LABEL, SHOP_CTA_LABEL, SHOPIFY_PRODUCT_URL, CONTACT_EMAIL, shopifyCheckoutRedirect, trackedShopifyUrl } from "./sale.ts";
+import { BUSINESS_ADDRESS, FAQ_PRICE_ANSWER, FAQ_PRICE_QUESTION, FAQ_SUPPORT_ANSWER, GOB_SALE_TERMS, HOLIDAY_TOPLINE, HOME_META_DESCRIPTION, OFFER_PRICE, ORG_HOME_CHECKOUT_URL, REGULAR_PRICE_LABEL, SHOP_CTA_LABEL, SHOPIFY_PRODUCT_URL, CONTACT_EMAIL, shopifyCheckoutRedirect, trackedShopifyUrl } from "./sale.ts";
 
 const MEDIA_SOURCES: Record<string, string> = {
   "product-hero": "https://imagedelivery.net/br_zPISWrxm4a9uyt0OSzw/product-hero",
@@ -919,12 +919,11 @@ const PAGE = `<!doctype html>
       <div class="shell">
         <section class="hero">
           <div class="hero-copy">
-            <div class="eyebrow">Black Friday · in stock now</div>
+            <div class="eyebrow">Final stock · in stock now</div>
             <h1>Now is the<br /><span>best time.</span></h1>
-            <p>The HCG1 Pro is here while this stock lasts. It is the same wired headset — 53mm drivers, a detachable mic, and comfort for the long session. Regular price ${REGULAR_PRICE_LABEL}. Black Friday: 60% off with code ${BF60_CODE} (about $52). 70% off orders of 5 or more with code ${BF70_CODE} (about $39 each). Enter the code at Shopify checkout. Codes end ${BF_ENDS_LABEL}.</p>
-            <ul class="sale-facts" aria-label="Black Friday sale">
-              <li><strong>${BF60_CODE}</strong><span>60% off · about $52</span></li>
-              <li><strong>${BF70_CODE}</strong><span>70% off on 5 or more · about $39 each</span></li>
+            <p>The HCG1 Pro is here while this stock lasts. It is the same wired headset — 53mm drivers, a detachable mic, and comfort for the long session. Regular price ${REGULAR_PRICE_LABEL}. This is final stock. We are not restocking. Checkout is on hcgamerlife.com. This site has no cart.</p>
+            <ul class="sale-facts" aria-label="Price and stock">
+              <li><strong>${REGULAR_PRICE_LABEL}</strong><span>Regular price</span></li>
               <li><strong>Free shipping</strong><span>Continental US</span></li>
               <li><strong>Final stock</strong><span>We are not restocking</span></li>
             </ul>
@@ -938,7 +937,7 @@ const PAGE = `<!doctype html>
             <div class="product-stage">
               <div class="stage-label"><strong>HCG1 PRO</strong> / FINAL STOCK</div>
               <img class="product-photo" src="/media/image?key=product-hero&amp;variant=product&amp;v=2" alt="Black and red HCG1 Pro Gaming Headset with detachable microphone" width="1000" height="1000" decoding="async" fetchpriority="high" />
-              <div class="stage-note"><div class="price-note"><strong>${BF60_CODE}</strong> 60% off · about $52 · regular ${REGULAR_PRICE_LABEL} · no restock.</div><div class="signal" aria-label="Three signal bars"><i></i><i></i><i></i></div></div>
+              <div class="stage-note"><div class="price-note"><strong>${REGULAR_PRICE_LABEL}</strong> regular price · final stock · no restock.</div><div class="signal" aria-label="Three signal bars"><i></i><i></i><i></i></div></div>
               <div class="photo-credit">Official HCG1 product photography · 53mm drivers · wired 3.5mm</div>
             </div>
           </div>
@@ -947,7 +946,7 @@ const PAGE = `<!doctype html>
         <div class="stats" aria-label="Product highlights">
           <div class="stat"><strong>53mm drivers</strong><span>Hear footsteps, movement, and music in detail.</span></div>
           <div class="stat"><strong>Detachable mic</strong><span>Clear callouts when the match gets loud.</span></div>
-          <div class="stat"><strong>${BF60_CODE}</strong><span>60% off (about $52). ${BF70_CODE} is 70% off on 5 or more (about $39 each). Regular ${REGULAR_PRICE_LABEL}. Final stock. We are not restocking.</span></div>
+          <div class="stat"><strong>${REGULAR_PRICE_LABEL}</strong><span>Regular price. Final stock. We are not restocking.</span></div>
         </div>
 
         <section id="gallery">
@@ -977,7 +976,7 @@ const PAGE = `<!doctype html>
         <section id="quiz-invite">
           <div class="featured-guide">
             <div class="featured-guide-media"><img src="/assets/gallery/ugc-dualsense.jpg" alt="Ranked player wearing the HCG1 with a DualSense controller" width="864" height="1152" loading="lazy" decoding="async" /></div>
-            <div class="featured-guide-copy"><div class="eyebrow">Gamer Audio Profile</div><h2>Four taps. Your band. Then the HCG1 Pro.</h2><p>Platform, play style, session length, and the pain that ends a night early. Unlock Immersed, Climbing, or Ready for Pro — then a straight path to the wired headset. Code ${BF60_CODE} is 60% off (about $52). Code ${BF70_CODE} is 70% off on 5 or more (about $39 each). Codes end ${BF_ENDS_LABEL}.</p><a class="text-link" href="/quiz">Take the quiz ↗</a></div>
+            <div class="featured-guide-copy"><div class="eyebrow">Gamer Audio Profile</div><h2>Four taps. Your band. Then the HCG1 Pro.</h2><p>Platform, play style, session length, and the pain that ends a night early. Unlock Immersed, Climbing, or Ready for Pro — then a straight path to the wired headset. Regular price ${REGULAR_PRICE_LABEL}. Final stock. We are not restocking.</p><a class="text-link" href="/quiz">Take the quiz ↗</a></div>
           </div>
         </section>
 
@@ -1017,9 +1016,9 @@ const PAGE = `<!doctype html>
           <div class="section-head"><div><div class="eyebrow">HCG1 Pro Wired Gaming Headset</div><h2>The complete wired headset for serious game time.</h2></div><p>Hear the action. Stay clear in comms. Plug in and play — no battery, no separate mic, and no complicated setup.</p></div>
           <div class="buy-proof">
             <div class="buy-box">
-              <div class="eyebrow">Black Friday · final stock</div>
-              <p class="buy-price"><strong>About $52</strong> with code ${BF60_CODE}</p>
-              <p class="buy-sub">Regular ${REGULAR_PRICE_LABEL}. Buying for the squad? Code ${BF70_CODE} takes 70% off 5 or more (about $39 each). Codes end ${BF_ENDS_LABEL}. Free shipping, continental US.</p>
+              <div class="eyebrow">Final stock</div>
+              <p class="buy-price"><strong>${REGULAR_PRICE_LABEL}</strong></p>
+              <p class="buy-sub">Regular price. Final stock. We are not restocking. Free shipping, continental US. Checkout is on hcgamerlife.com.</p>
               <a class="button button-primary" href="${ORG_HOME_CHECKOUT_URL}">${SHOP_CTA_LABEL} <span aria-hidden="true">↗</span></a>
             </div>
             <div class="proof-box">
@@ -1033,7 +1032,7 @@ const PAGE = `<!doctype html>
           <div class="feature-grid benefit-grid">
             ${BENEFITS.map((benefit) => `<article class="feature-card"><div class="benefit-feature">${benefit.feature}</div><h3>${benefit.title}</h3><p>${benefit.body}</p><blockquote>“${benefit.quote}”<cite>— ${benefit.author}</cite></blockquote></article>`).join("")}
           </div>
-          <div class="purchase-panel" id="purchase-panel"><div><div class="eyebrow">Black Friday · final stock</div><h3>Now is the best time to buy</h3><p>${GOB_SALE_TERMS} The HCG1 and the HCG1 Pro are the same headset. Checkout is on hcgamerlife.com.</p></div><a class="button button-primary" href="${ORG_HOME_CHECKOUT_URL}">${SHOP_CTA_LABEL} <span aria-hidden="true">↗</span></a></div>
+          <div class="purchase-panel" id="purchase-panel"><div><div class="eyebrow">Final stock</div><h3>Now is the best time to buy</h3><p>${GOB_SALE_TERMS} The HCG1 and the HCG1 Pro are the same headset. Checkout is on hcgamerlife.com. This site has no cart.</p></div><a class="button button-primary" href="${ORG_HOME_CHECKOUT_URL}">${SHOP_CTA_LABEL} <span aria-hidden="true">↗</span></a></div>
         </section>
       </div>
 
@@ -1056,8 +1055,8 @@ const PAGE = `<!doctype html>
           <div class="buy-proof">
             <div class="buy-box">
               <div class="eyebrow">Esports clubs · LAN nights · the whole squad</div>
-              <p class="buy-price"><strong>About $39 each</strong> with code ${BF70_CODE}</p>
-              <p class="buy-sub">Order 5 or more and code ${BF70_CODE} takes 70% off at Shopify checkout. Codes end ${BF_ENDS_LABEL}. Free shipping, continental US.</p>
+              <p class="buy-price"><strong>${REGULAR_PRICE_LABEL}</strong> each</p>
+              <p class="buy-sub">Regular price. Final stock. We are not restocking. Free shipping, continental US. Checkout is on hcgamerlife.com.</p>
               <a class="button button-primary" href="${ORG_HOME_CHECKOUT_URL}">${SHOP_CTA_LABEL} <span aria-hidden="true">↗</span></a>
             </div>
             <div class="proof-box">
@@ -1082,9 +1081,9 @@ const PAGE = `<!doctype html>
       <section class="manifesto"><div class="shell"><div class="eyebrow">The player mindset</div><h2>Bring your whole self to the session.</h2><p>For the players who chase a cleaner callout, a closer finish, and the kind of comfort that lets the night unfold. HC GamerLife is gear for showing up again tomorrow.</p></div></section>
 
       <div class="shell">
-        <section id="setup"><div class="details"><div class="details-copy"><div class="eyebrow">Your setup</div><h2>One jack. Every lobby.</h2><p>Use the included 3.5mm connection with the devices you already play on. The HCG1 is designed to move with you from desk to couch to wherever the next match starts.</p><p class="sale-terms">${GOB_SALE_TERMS}</p></div><div class="specs" aria-label="HCG1 specifications"><div class="spec-row"><span>Connection</span><strong>Wired 3.5mm · inline controls</strong></div><div class="spec-row"><span>Microphone</span><strong>Detachable boom · inline mute</strong></div><div class="spec-row"><span>Fit</span><strong>Closed-back over-ear</strong></div><div class="spec-row"><span>Compatibility</span><strong>PC · PlayStation · Xbox · Switch · mobile</strong></div><div class="spec-row"><span>Regular price</span><strong>${REGULAR_PRICE_LABEL}</strong></div><div class="spec-row"><span>Black Friday</span><strong>${BF60_CODE} · 60% off · ${BF70_CODE} on 5+</strong></div><div class="spec-row"><span>Codes end</span><strong>${BF_ENDS_LABEL}</strong></div><div class="spec-row"><span>Stock</span><strong>Final stock · no restock</strong></div><div class="spec-row"><span>Shipping</span><strong>Free · continental US</strong></div><div class="spec-row"><span>Coverage</span><strong>No warranty · 30-day returns</strong></div></div></div></section>
+        <section id="setup"><div class="details"><div class="details-copy"><div class="eyebrow">Your setup</div><h2>One jack. Every lobby.</h2><p>Use the included 3.5mm connection with the devices you already play on. The HCG1 is designed to move with you from desk to couch to wherever the next match starts.</p><p class="sale-terms">${GOB_SALE_TERMS}</p></div><div class="specs" aria-label="HCG1 specifications"><div class="spec-row"><span>Connection</span><strong>Wired 3.5mm · inline controls</strong></div><div class="spec-row"><span>Microphone</span><strong>Detachable boom · inline mute</strong></div><div class="spec-row"><span>Fit</span><strong>Closed-back over-ear</strong></div><div class="spec-row"><span>Compatibility</span><strong>PC · PlayStation · Xbox · Switch · mobile</strong></div><div class="spec-row"><span>Regular price</span><strong>${REGULAR_PRICE_LABEL}</strong></div><div class="spec-row"><span>Stock</span><strong>Final stock · no restock</strong></div><div class="spec-row"><span>Shipping</span><strong>Free · continental US</strong></div><div class="spec-row"><span>Coverage</span><strong>No warranty · 30-day returns</strong></div></div></div></section>
         <section id="faq"><div class="section-head"><div><div class="eyebrow">Quick answers</div><h2>Before you queue up.</h2></div><p>Keep the setup moving. Here are the details players ask about most.</p></div><div class="faq"><details><summary>Is the microphone removable?</summary><p>Yes. Remove the boom mic when you are playing solo or listening on the go.</p></details><details><summary>Does it work across consoles?</summary><p>Yes. The wired 3.5mm connection works with PC, PlayStation, Xbox, Nintendo Switch, and compatible mobile devices. Some setups may need the included adapter.</p></details><details><summary>Does it use active noise cancellation?</summary><p>No. The closed-back design offers passive isolation so you can stay focused without a battery or software.</p></details><details><summary>${FAQ_PRICE_QUESTION}</summary><p>${FAQ_PRICE_ANSWER}</p></details><details><summary>How is it supported?</summary><p>${FAQ_SUPPORT_ANSWER}</p></details></div></section>
-        <section id="drop"><div class="closing"><div class="eyebrow">Your next main character arc</div><h2>Hear the play. Call the play. Own the moment.</h2><p>Checkout is on hcgamerlife.com. Enter BF60 or BF70 there. This site has no cart.</p><a class="button button-primary" href="${ORG_HOME_CHECKOUT_URL}">${SHOP_CTA_LABEL} <span aria-hidden="true">↗</span></a></div></section>
+        <section id="drop"><div class="closing"><div class="eyebrow">Your next main character arc</div><h2>Hear the play. Call the play. Own the moment.</h2><p>Checkout is on hcgamerlife.com. This site has no cart.</p><a class="button button-primary" href="${ORG_HOME_CHECKOUT_URL}">${SHOP_CTA_LABEL} <span aria-hidden="true">↗</span></a></div></section>
       </div>
     </main>
 

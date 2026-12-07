@@ -17,12 +17,13 @@ async function page(path: string): Promise<string> {
 
 const forbidden = [/2-year/i, /two-year/i, /two year/i, /no-questions/i, /no questions asked/i];
 const retiredPriceClaim = "$" + "40";
+const deadOffer = /BF60|BF70|black friday|60% off|70% off|about \$52|about \$39/i;
 
 function assertNoRetiredPrice(text: string): void {
   assert.equal(text.includes(retiredPriceClaim), false);
 }
 
-describe("Black Friday going-out-of-business sale copy", () => {
+describe("going-out-of-business sale copy", () => {
   it("states the live sale terms on the homepage, quiz, terms, and privacy pages", async () => {
     const home = await page("/");
     const quiz = await page("/quiz");
@@ -36,41 +37,50 @@ describe("Black Friday going-out-of-business sale copy", () => {
         assert.doesNotMatch(html, pattern);
       }
       assertNoRetiredPrice(html);
+      assert.doesNotMatch(html, deadOffer);
       assert.doesNotMatch(html, /no fixed end date/i);
       assert.doesNotMatch(html, /while supplies last/i);
     }
+    for (const html of [home, quiz, terms, privacy, privacyAlias]) {
+      assert.match(html, /\$129\.99/);
+    }
 
     assert.match(GOB_SALE_TERMS, /Regular price \$129\.99/);
-    assert.match(GOB_SALE_TERMS, /60% off with code BF60 \(about \$52\)/);
-    assert.match(GOB_SALE_TERMS, /70% off orders of 5 or more with code BF70 \(about \$39 each\)/);
-    assert.match(GOB_SALE_TERMS, /Enter the code at Shopify checkout/);
-    assert.match(GOB_SALE_TERMS, /Codes end Nov 30, 2026/);
+    assert.doesNotMatch(GOB_SALE_TERMS, deadOffer);
+    assert.doesNotMatch(GOB_SALE_TERMS, /Enter the code at Shopify checkout/);
+    assert.doesNotMatch(GOB_SALE_TERMS, /Codes end/);
     assert.match(GOB_SALE_TERMS, /Final stock\. We are not restocking/);
     assert.match(GOB_SALE_TERMS, /Sold without warranty/);
     assertNoRetiredPrice(GOB_SALE_TERMS);
     assert.equal(OFFER_PRICE, "129.99");
+    assert.equal(SHOP_CTA_LABEL, "Shop the HCG1 Pro");
+    assert.match(HOME_META_DESCRIPTION, /Regular price \$129\.99/);
+    assert.match(QUIZ_META_DESCRIPTION, /Regular price \$129\.99/);
+    assert.doesNotMatch(HOME_META_DESCRIPTION, deadOffer);
+    assert.doesNotMatch(QUIZ_META_DESCRIPTION, deadOffer);
 
     assert.match(home, new RegExp(GOB_SALE_TERMS.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
     assert.match(home, /\$129\.99/);
     assert.match(home, /free shipping, continental US/);
     assert.match(home, /We are not restocking/);
     assert.match(home, new RegExp(HOME_META_DESCRIPTION.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
-    assert.match(home, /property="og:description" content="[^"]*BF60/);
-    assert.match(home, /name="twitter:description" content="[^"]*BF70/);
+    assert.match(home, /property="og:description" content="[^"]*\$129\.99/);
+    assert.match(home, /name="twitter:description" content="[^"]*\$129\.99/);
+    assert.doesNotMatch(home, /property="og:description" content="[^"]*BF60/);
+    assert.doesNotMatch(home, /name="twitter:description" content="[^"]*BF70/);
     assert.doesNotMatch(home, /countdown|ends tonight|ends today|hours left|days left/i);
 
     const aboveGallery = home.slice(0, home.indexOf('id="gallery"'));
-    assert.match(aboveGallery, /Black Friday · in stock now/);
+    assert.match(aboveGallery, /Final stock · in stock now/);
     assert.doesNotMatch(aboveGallery, /going out of business/i);
     assert.match(home, /Going-out-of-business sale:/);
     assert.match(home, /How is it supported\?/);
     assert.match(aboveGallery, /Now is the<br \/><span>best time\.<\/span>/);
     assert.match(aboveGallery, /53mm drivers, a detachable mic/);
     assert.match(aboveGallery, /Regular price \$129\.99/);
-    assert.match(aboveGallery, /BF60<\/strong><span>60% off · about \$52/);
-    assert.match(aboveGallery, /BF70<\/strong><span>70% off on 5 or more · about \$39 each/);
-    assert.match(aboveGallery, /Enter the code at Shopify checkout/);
-    assert.match(aboveGallery, /Codes end Nov 30, 2026/);
+    assert.match(aboveGallery, /\$129\.99<\/strong><span>Regular price/);
+    assert.match(aboveGallery, /Checkout is on hcgamerlife.com/);
+    assert.match(aboveGallery, /This site has no cart/);
     assert.match(aboveGallery, /Free shipping<\/strong><span>Continental US/);
     assert.match(aboveGallery, /Final stock<\/strong><span>We are not restocking/);
     assert.match(aboveGallery, /Sold without warranty/);
@@ -81,14 +91,12 @@ describe("Black Friday going-out-of-business sale copy", () => {
     const actions = aboveGallery.slice(aboveGallery.indexOf('class="actions"'));
     const buyInActions = actions.indexOf(SHOP_CTA_LABEL);
     const quizInActions = actions.indexOf("Take the quiz");
-    assert.ok(buyInActions > 0 && quizInActions > buyInActions, "Shop Black Friday is the first hero action");
+    assert.ok(buyInActions > 0 && quizInActions > buyInActions, "Shop the HCG1 Pro is the first hero action");
     assert.match(terms, /This is final stock\. We are not restocking\./);
     assert.match(terms, /regular price is <strong>\$129\.99<\/strong>/);
-    assert.match(terms, /60% off with code BF60 \(about \$52\)/);
-    assert.match(terms, /70% off orders of 5 or more with code BF70 \(about \$39 each\)/);
-    assert.match(terms, /Codes end Nov 30, 2026/);
-    assert.match(home, /How does the Black Friday price work\?/);
-    assert.match(home, /Black Friday<\/span><strong>BF60 · 60% off · BF70 on 5\+/);
+    assert.match(home, /How does the price work\?/);
+    assert.match(home, /The regular price is \$129\.99\. This is final stock\. We are not restocking\./);
+    assert.match(home, /Regular price<\/span><strong>\$129\.99<\/strong>/);
     assert.match(home, /Shipping<\/span><strong>Free · continental US<\/strong>/);
     assert.match(home, /"price":"129\.99"/);
     assert.doesNotMatch(home, /"price":"40\.00"/);
@@ -106,21 +114,18 @@ describe("Black Friday going-out-of-business sale copy", () => {
     assert.match(terms, /continental United States only/);
     assert.match(privacy, /30-day returns/);
     assert.match(privacy, /defective units within 90 days/);
-    assert.match(privacy, /BF60/);
+    assert.match(privacy, /Regular price \$129\.99/);
     assert.match(privacy, /1037 NE 65th St #80853/);
-    assert.match(quiz, /BF60<\/strong><span>60% off · about \$52/);
-    assert.match(quiz, /70% off orders of 5 or more with code BF70 \(about \$39 each\)/);
-    assert.match(quiz, /Codes end Nov 30, 2026/);
-    assert.match(home, /Black Friday · final stock/);
-    assert.doesNotMatch(quiz.slice(0, quiz.indexOf('id="quiz-app"')), /going out of business/i);
+    assert.match(quiz, /\$129\.99<\/strong><span>regular price/);
+    assert.match(quiz, /Regular price \$129\.99/);
     assert.match(quiz, new RegExp(QUIZ_META_DESCRIPTION.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
+    assert.match(home, /class="eyebrow">Final stock<\/div>/);
+    assert.doesNotMatch(quiz.slice(0, quiz.indexOf('id="quiz-app"')), /going out of business/i);
     assert.match(quiz, /"price":"129\.99"/);
     for (const band of Object.values(BANDS)) {
       const text = `${band.story} ${band.promise.join(" ")}`;
-      assert.match(text, /BF60/);
-      assert.match(text, /BF70/);
-      assert.match(text, /about \$52/);
-      assert.match(text, /about \$39 each/);
+      assert.doesNotMatch(text, deadOffer);
+      assert.match(text, /Regular price \$129\.99/);
       assertNoRetiredPrice(text);
       assert.match(quiz, new RegExp(band.story.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
     }
@@ -142,7 +147,7 @@ describe("Black Friday going-out-of-business sale copy", () => {
     const home = await page("/");
     const product = home.slice(home.indexOf('id="product"'), home.indexOf('class="manifesto"'));
     assert.match(product, /The complete wired headset for serious game time\./);
-    assert.match(product, /About \$52<\/strong> with code BF60/);
+    assert.match(product, /<strong>\$129\.99<\/strong>/);
     assert.match(product, /4\.2 out of 5<\/strong> from 485 Amazon ratings/);
     assert.match(product, /“Almost all metal\.”<cite>— Craig B\., Amazon review/);
     assert.match(product, /“No sound distortion!!”<cite>— Spencer H\., Amazon review/);
@@ -175,7 +180,8 @@ describe("Black Friday going-out-of-business sale copy", () => {
     assert.equal((await go("/go/Bad%20Channel!")).status, 404);
     const home = await page("/");
     assert.match(home, /id="squads"/);
-    assert.match(home, /About \$39 each<\/strong> with code BF70/);
+    assert.match(home, /<strong>\$129\.99<\/strong> each/);
+    assert.doesNotMatch(home, deadOffer);
   });
 
   it("redirects /checkout to Shopify and does not open a Stripe session", async () => {
