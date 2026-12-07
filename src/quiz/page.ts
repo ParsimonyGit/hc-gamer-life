@@ -1,5 +1,5 @@
 import { clientConfig } from "./data.ts";
-import { BF60_CODE, HOLIDAY_TOPLINE, OFFER_PRICE, ORG_QUIZ_CHECKOUT_URL, QUIZ_LEDE, QUIZ_META_DESCRIPTION, SHOP_CTA_LABEL, SHOPIFY_PRODUCT_URL } from "../sale.ts";
+import { HOLIDAY_TOPLINE, OFFER_PRICE, ORG_QUIZ_CHECKOUT_URL, QUIZ_LEDE, QUIZ_META_DESCRIPTION, REGULAR_PRICE_LABEL, SHOP_CTA_LABEL, SHOPIFY_PRODUCT_URL } from "../sale.ts";
 
 const SITE_URL = "https://hcgamerlife.org";
 const SEO_IMAGE = `${SITE_URL}/brand/og.jpg`;
@@ -465,7 +465,7 @@ const RUNTIME = `(() => {
         <div class="intro-stats">
           <div><strong>4</strong><span>quick questions</span></div>
           <div><strong>3</strong><span>profile bands</span></div>
-          <div><strong>${BF60_CODE}</strong><span>60% off · about $52</span></div>
+          <div><strong>${REGULAR_PRICE_LABEL}</strong><span>regular price</span></div>
         </div>
       </section>
       <aside class="mosaic-panel">
