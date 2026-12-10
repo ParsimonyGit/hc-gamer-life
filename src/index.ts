@@ -1551,6 +1551,34 @@ async function handleRequest(request: Request, env: Env): Promise<Response> {
       headers: { "content-type": "text/plain; charset=UTF-8", "cache-control": "public, max-age=3600" }
     });
   }
+  if (url.pathname === "/llms.txt") {
+    const llmsBody = [
+      "# HC GamerLife",
+      "",
+      "> HCG1 Pro wired gaming headset — 53mm drivers, detachable boom microphone, inline mute and volume, and spring-steel frame for PC, PlayStation, Xbox, Nintendo Switch, and mobile.",
+      "",
+      `Canonical base URL: ${SITE_URL}`,
+      "",
+      "## Key Pages",
+      `- Home & HCG1 Pro Overview: ${SITE_URL}/`,
+      `- Gamer Audio Profile Quiz: ${SITE_URL}/quiz`,
+      `- Product & Lifestyle Gallery: ${SITE_URL}/gallery`,
+      `- Setup & Gaming Guides: ${SITE_URL}/#journal`,
+      `- Terms of Sale: ${SITE_URL}/terms`,
+      `- Privacy Policy: ${SITE_URL}/privacy-policy`,
+      `- Sitemap: ${SITE_URL}/sitemap.xml`,
+      "",
+      "## Product Facts",
+      "- Product: HCG1 Pro Wired Gaming Headset (3.5mm universal jack)",
+      `- Regular price: ${REGULAR_PRICE_LABEL} (final stock, free shipping in continental US)`,
+      `- Official checkout: ${SHOPIFY_PRODUCT_URL}`,
+      `- Contact: ${CONTACT_EMAIL}`,
+      ""
+    ].join("\n");
+    return new Response(request.method === "HEAD" ? null : llmsBody, {
+      headers: { "content-type": "text/plain; charset=UTF-8", "cache-control": "public, max-age=3600" }
+    });
+  }
   if (url.pathname === "/sitemap.xml") {
     return new Response(SITEMAP_XML, {
       headers: { "content-type": "application/xml; charset=UTF-8", "cache-control": "public, max-age=3600" }
