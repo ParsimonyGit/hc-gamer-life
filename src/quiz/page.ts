@@ -470,9 +470,9 @@ const RUNTIME = `(() => {
       </section>
       <aside class="mosaic-panel">
         <div class="mosaic">
-          <figure><img src="/assets/gallery/ugc-pc.jpg" alt="" /><figcaption>PC desk</figcaption></figure>
-          <figure><img src="/assets/gallery/ugc-dualsense.jpg" alt="" /><figcaption>Ranked</figcaption></figure>
-          <figure><img src="/assets/gallery/ugc-creator.jpg" alt="" /><figcaption>Creator</figcaption></figure>
+          <figure><img src="/assets/gallery/ugc-pc.jpg" alt="PC gamer wearing the HCG1 wired headset" /><figcaption>PC desk</figcaption></figure>
+          <figure><img src="/assets/gallery/ugc-dualsense.jpg" alt="Ranked player wearing the HCG1 headset with DualSense controller" /><figcaption>Ranked</figcaption></figure>
+          <figure><img src="/assets/gallery/ugc-creator.jpg" alt="Creator holding the HCG1 Pro gaming headset" /><figcaption>Creator</figcaption></figure>
         </div>
         <div class="mosaic-copy">
           <p class="eyebrow">Immersed · Climbing · Ready for Pro</p>
@@ -666,6 +666,36 @@ const RUNTIME = `(() => {
 })();`;
 
 export function renderQuizPage(): Response {
+  const initialIntroHtml = `<div class="intro">
+      <section class="hero-panel">
+        <div class="chip">60-second audio profile</div>
+        <h1>Find the headset energy you already play with.</h1>
+        <p class="lede">${QUIZ_LEDE}</p>
+        <div class="cta-row">
+          <button class="button" type="button" data-action="start">Take the quiz →</button>
+          <a class="button button-quiet" href="/#product">Meet the HCG1 Pro</a>
+        </div>
+        <div class="intro-stats">
+          <div><strong>4</strong><span>quick questions</span></div>
+          <div><strong>3</strong><span>profile bands</span></div>
+          <div><strong>${REGULAR_PRICE_LABEL}</strong><span>regular price</span></div>
+        </div>
+      </section>
+      <aside class="mosaic-panel">
+        <div class="mosaic">
+          <figure><img src="/assets/gallery/ugc-pc.jpg" alt="PC gamer wearing the HCG1 wired headset" /><figcaption>PC desk</figcaption></figure>
+          <figure><img src="/assets/gallery/ugc-dualsense.jpg" alt="Ranked player wearing the HCG1 headset with DualSense controller" /><figcaption>Ranked</figcaption></figure>
+          <figure><img src="/assets/gallery/ugc-creator.jpg" alt="Creator holding the HCG1 Pro gaming headset" /><figcaption>Creator</figcaption></figure>
+        </div>
+        <div class="mosaic-copy">
+          <p class="eyebrow">Immersed · Climbing · Ready for Pro</p>
+          <h2>Your answers build the band.</h2>
+          <p>Platform, play style, session length, and the pain that ends a night early. Tap a card. We handle the rest.</p>
+        </div>
+      </aside>
+    </div>
+    <p class="fine">Results unlock after email · No account required · Unsubscribe anytime</p>`;
+
   const page = `<!doctype html>
 <html lang="en">
   <head>
@@ -696,7 +726,11 @@ export function renderQuizPage(): Response {
     <div class="shell">
       <header>
         <a class="brand" href="/" aria-label="HC GamerLife home"><span class="brand-mark">HC</span> GAMERLIFE</a>
-        <a class="nav-link" href="${ORG_QUIZ_CHECKOUT_URL}">${SHOP_CTA_LABEL}</a>
+        <nav aria-label="Quiz navigation" style="display:flex;gap:16px;align-items:center">
+          <a class="nav-link" href="/#product">HCG1 Pro</a>
+          <a class="nav-link" href="/gallery">Gallery</a>
+          <a class="nav-link" href="${ORG_QUIZ_CHECKOUT_URL}">${SHOP_CTA_LABEL}</a>
+        </nav>
       </header>
       <div class="progress-wrap hidden" id="progress-wrap">
         <div class="progress" aria-hidden="true"><i id="progress-bar"></i></div>
@@ -704,7 +738,14 @@ export function renderQuizPage(): Response {
       </div>
     </div>
     <main class="shell stage">
-      <div id="quiz-app"></div>
+      <div id="quiz-app">${initialIntroHtml}</div>
+      <section class="chose" aria-label="How the Gamer Audio Profile quiz works" style="margin-top:28px;padding:22px 24px">
+        <p class="eyebrow">How the 4-question profile works</p>
+        <h2 style="font-size:1.75rem;margin:8px 0 12px">Built around your platform, session length, and comfort priorities</h2>
+        <p style="color:var(--muted);margin:0 0 12px">Whether you play on PC, PlayStation, Xbox, Nintendo Switch, or mobile, the Gamer Audio Profile evaluates four everyday setup signals: your primary 3.5mm jack, whether you prioritize solo story immersion or squad comms, how many hours you sit per session, and what usually wears out first on cheap headsets.</p>
+        <p style="color:var(--muted);margin:0 0 12px">Every result maps to one of three bands — <strong>Immersed</strong> for single-player depth, <strong>Climbing</strong> for ranked callouts and mute control, or <strong>Ready for Pro</strong> for marathon spring-steel comfort — paired with the HCG1 Pro wired gaming headset (53mm drivers, detachable boom mic, inline volume and mute, regular price ${REGULAR_PRICE_LABEL}, final stock).</p>
+        <p style="color:var(--muted);margin:0"><a href="/#product" style="text-decoration:underline">Explore HCG1 Pro specs</a> · <a href="/gallery" style="text-decoration:underline">View headset gallery</a> · <a href="/journal/first-gaming-headset-gift-guide" style="text-decoration:underline">Read the headset guide</a></p>
+      </section>
     </main>
     <footer class="shell legal-foot">HC GamerLife · 1037 NE 65th St #80853, Seattle, WA 98115 · <a href="/terms">Terms</a> · <a href="/privacy-policy">Privacy</a></footer>
     <script type="application/json" id="quiz-data">${escapeScript(JSON.stringify(clientConfig()))}</script>

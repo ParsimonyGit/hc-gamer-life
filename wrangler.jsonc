@@ -4,6 +4,8 @@
   "main": "src/index.ts",
   "compatibility_date": "2026-09-05",
   "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": false,
+  "preview_urls": false,
   "images": {
     "binding": "IMAGES",
     "remote": true
@@ -23,7 +25,10 @@
   },
   "observability": {
     "enabled": true,
-    "head_sampling_rate": 1
+    "head_sampling_rate": 1,
+    "traces": {
+      "enabled": true
+    }
   },
   "vars": {
     "GHL_LOCATION_ID": "STFgRxHbklvx2q1nDpi1",
