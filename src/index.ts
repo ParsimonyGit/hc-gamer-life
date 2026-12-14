@@ -188,14 +188,14 @@ const ARTICLES: Article[] = [
   {
     slug: "wired-vs-wireless-gaming-headsets",
     section: "Buyer's guide",
-    title: "Wired vs. wireless gaming headsets: choose your play style",
+    title: "Wired vs. wireless gaming headsets guide",
     excerpt: "The right connection comes down to how you play, where you play, and how much setup you want between you and the next match.",
     body: `<p>There is no universal winner between wired and wireless audio. The better choice is the one that fits the way your sessions actually happen. A desk player who wants a simple, always-ready setup has different priorities from someone who moves between a console, a couch, and a phone.</p><h2>Choose wired when you want simple reliability</h2><p>A wired headset starts working as soon as it is plugged in. There is no battery to charge, pairing menu to troubleshoot, or wireless mode to remember. A good 3.5mm connection also makes it easy to move between compatible devices.</p><p>The tradeoff is the cable. Route it behind the desk, leave a little slack near the controller, and keep the inline controls where your hand can find them without looking.</p><h2>Choose wireless when movement matters most</h2><p>Wireless is a great fit for players who stand up often, play from a couch, or want a clean desk. Keep an eye on battery habits and make sure the headset supports the devices you use. A fast charging routine is as important as the headset itself.</p><h2>The practical answer</h2><p>If you value a low-friction setup and broad compatibility, wired is still a strong choice. If freedom of movement is the feature you notice every session, wireless may be worth the extra charging step. Start with the habit you want to improve, then choose the connection that supports it.</p>`
   },
   {
     slug: "long-session-headset-comfort",
     section: "Setup",
-    title: "What makes a gaming headset comfortable for a long session?",
+    title: "Gaming headset comfort for long sessions",
     excerpt: "Comfort is more than soft padding. Fit, weight, heat, and small adjustments decide whether a headset disappears into the moment.",
     body: `<p>A headset can sound excellent and still end a session early if the fit keeps asking for attention. Long-session comfort comes from a few small details working together: even pressure, breathable contact points, a headband that stays put, and controls that do not force you to reach.</p><h2>Look for even pressure</h2><p>The earcups should sit around your ears instead of pressing directly on them. The headband should feel supportive without creating a hot spot at the top of your head. If you are constantly shifting the headset, the fit is giving you useful information.</p><h2>Give heat somewhere to go</h2><p>Over-ear cushions create a quiet seal, but they also hold warmth. Take a short break between matches, keep hair and glasses frames clear of the cushion edge, and store the headset somewhere dry rather than inside a closed bag.</p><h2>Make the setup do less</h2><p>Place the volume control where your hand naturally rests. Keep the cable or wireless receiver out of the path of your chair. The best comfort upgrade is often removing the tiny interruptions that make you notice your gear.</p>`
   },
@@ -216,7 +216,7 @@ const ARTICLES: Article[] = [
   {
     slug: "detachable-microphone-guide",
     section: "Buyer’s guide",
-    title: "What a detachable microphone is actually useful for",
+    title: "Detachable gaming headset mic guide",
     excerpt: "A removable boom mic gives one headset more than one job, especially when gaming, listening, and travel share the same gear.",
     body: `<p>A detachable microphone is a small design choice with a practical effect. Keep it attached for team play and calls, then remove it when you want a cleaner profile for music, travel, or solo play.</p><h2>It keeps the mic where it belongs</h2><p>A boom microphone sits closer to your mouth than a built-in laptop or controller mic. That usually means clearer speech and less room noise, provided the boom is placed just off the corner of your mouth.</p><h2>It makes the headset easier to live with</h2><p>Removable hardware is easier to pack and less likely to snag on a bag. Store the microphone in a small pocket rather than leaving it attached while the headset is compressed.</p><h2>It is also a backup plan</h2><p>If you switch from multiplayer to music, removing the mic changes the feel immediately. The headset can move with you instead of staying tied to one kind of session.</p>`
   },
@@ -230,7 +230,7 @@ const ARTICLES: Article[] = [
   {
     slug: "hear-footsteps-and-directional-cues",
     section: "Game audio",
-    title: "How to hear footsteps and directional cues more clearly",
+    title: "How to hear footsteps & cues clearly",
     excerpt: "Better positional awareness starts with a clean mix and a quiet setup, not simply turning everything up.",
     body: `<p>Directional audio works best when the signal has room to breathe. Start by lowering music and unnecessary effects. The goal is not maximum loudness; it is enough separation to notice a sound before it becomes urgent.</p><h2>Keep both sides of the headset sealed</h2><p>A loose earcup or uneven fit can make one direction seem farther away. Adjust the headband and check that glasses arms or hair are not breaking the seal.</p><h2>Use a familiar test</h2><p>Choose a safe area in a game and move in a circle around a fixed sound source. Listen for whether the sound follows your movement smoothly. If it jumps, check the game mix and platform settings before blaming the headset.</p><h2>Take care of your ears</h2><p>Fatigue makes subtle cues harder to hear. Short breaks and a moderate listening level will help more than pushing the volume higher.</p>`
   },
