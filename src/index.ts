@@ -1087,7 +1087,7 @@ const PAGE = `<!doctype html>
       </div>
     </main>
 
-    <div class="shell"><footer><div class="footer-row"><a class="brand" href="#top"><span class="brand-mark">HC</span> GAMERLIFE</a><span><a href="/terms">Terms</a> · <a href="/privacy-policy">Privacy</a> · <a href="/quiz">Take the quiz</a></span></div><p class="footer-legal">HC GamerLife · ${BUSINESS_ADDRESS}</p></footer></div>
+    <div class="shell"><footer><div class="footer-row"><a class="brand" href="#top"><span class="brand-mark">HC</span> GAMERLIFE</a><span><a href="/terms">Terms</a> · <a href="/privacy-policy">Privacy</a> · <a href="/quiz">Take the quiz</a> · <a href="https://chromecave.com/shop/" target="_blank" rel="noopener noreferrer">ChromeCave Garage &amp; Desk Gear</a></span></div><p class="footer-legal">HC GamerLife · ${BUSINESS_ADDRESS}</p></footer></div>
   </body>
 </html>`;
 
