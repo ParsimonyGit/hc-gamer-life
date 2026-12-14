@@ -34,7 +34,7 @@ footer a { color:inherit; }
 function layout(kind: LegalKind, title: string, body: string): string {
   const path = kind === "terms" ? "/terms" : "/privacy-policy";
   const description = kind === "terms"
-    ? `Terms for buying the HCG1 Pro from HC GamerLife. ${GOB_SALE_TERMS}`
+    ? "Terms for buying the HCG1 Pro wired gaming headset from HC GamerLife, including shipping, 30-day returns, and 90-day defective replacement."
     : "Privacy Policy for hcgamerlife.org, including quiz, checkout, returns, and support.";
   return `<!doctype html>
 <html lang="en">
