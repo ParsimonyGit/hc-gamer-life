@@ -17,6 +17,7 @@ const QUIZ_JSON_LD = JSON.stringify({
   about: {
     "@type": "Product",
     name: "HCG1 Pro Gaming Headset",
+    image: [SEO_IMAGE],
     offers: {
       "@type": "Offer",
       price: OFFER_PRICE,
