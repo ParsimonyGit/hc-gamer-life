@@ -1118,7 +1118,7 @@ function renderGallery(): Response {
     name: "HCG1 Pro Gaming Headset gallery",
     url: galleryUrl,
     isPartOf: { "@id": `${SITE_URL}/#website` },
-    about: { "@type": "Product", name: "HCG1 Pro Gaming Headset", brand: { "@type": "Brand", name: "HC GamerLife" } },
+    about: { "@type": "Thing", name: "HCG1 Pro Gaming Headset" },
     image: ALL_GALLERY_ITEMS.map((item) => `${SITE_URL}${item.src}`),
     video: GALLERY_VIDEOS.map((item) => ({
       "@type": "VideoObject",
